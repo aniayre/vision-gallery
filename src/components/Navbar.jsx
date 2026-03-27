@@ -1,18 +1,34 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ShoppingBag, Search, User, Heart, LogOut, Menu, X, ChevronDown } from 'lucide-react';
+import { ShoppingBag, Search, User, Heart, LogOut, Menu, X, ChevronDown, Sun, Moon } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
+import { mockProducts } from '../data/mockData';
 
 const Navbar = () => {
   const { itemCount } = useCart();
   const { wishlist } = useWishlist();
   const { currentUser, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
+  
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  // Search Bar State
+  const [searchQuery, setSearchQuery] = useState('');
+  const [isSearching, setIsSearching] = useState(false);
+
+  // Close Mobile Drawer
   const closeMobile = () => setMobileOpen(false);
+
+  // Search Logic
+  const filteredSearch = mockProducts.filter(p => 
+    p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    p.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    p.brand.toLowerCase().includes(searchQuery.toLowerCase())
+  ).slice(0, 5); // Limit dropdown to 5 results
 
   return (
     <>
@@ -31,7 +47,6 @@ const Navbar = () => {
           <Link to="/about" className="nav-link">About</Link>
           <Link to="/services" className="nav-link">Services</Link>
           
-          {/* THE CSS DROPDOWN */}
           <div className="nav-dropdown-container" style={{ padding: '1rem 0', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
             <span className="nav-link">Products</span> <ChevronDown size={14} />
             <div className="nav-dropdown">
@@ -66,13 +81,52 @@ const Navbar = () => {
                </div>
             </div>
           </div>
-          
           <Link to="/contact" className="nav-link">Contact</Link>
         </div>
 
-        {/* ICONS / AUTH */}
+        {/* ICONS / ACTIONS */}
         <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-          <button className="desktop-nav"><Search size={20} color="var(--text-primary)" /></button>
+          
+          {/* SEARCH BAR WIDGET */}
+          <div className="desktop-nav" style={{ position: 'relative', display: 'flex', alignItems: 'center', background: 'var(--bg-primary)', borderRadius: '50px', padding: '0.5rem 1rem', border: '1px solid var(--glass-border)' }}>
+            <Search size={18} color="var(--text-secondary)" style={{ marginRight: '0.5rem' }} />
+            <input 
+              type="text" 
+              placeholder="Search eyewear..." 
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onFocus={() => setIsSearching(true)}
+              onBlur={() => setTimeout(() => setIsSearching(false), 200)}
+              style={{ border: 'none', outline: 'none', background: 'transparent', color: 'var(--text-primary)', width: '150px' }}
+            />
+            {isSearching && searchQuery.length > 0 && (
+              <div className="search-results-dropdown animate-fade-in">
+                {filteredSearch.length > 0 ? (
+                  filteredSearch.map(item => (
+                    <div 
+                      key={item.id} 
+                      onClick={() => { navigate(`/product/${item.id}`); setSearchQuery(''); }}
+                      style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '0.5rem', cursor: 'pointer', borderRadius: '8px', transition: 'background 0.2s' }}
+                      onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--bg-primary)'}
+                      onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+                    >
+                       <img src={item.images[0]} alt={item.name} style={{ width: '40px', height: '40px', objectFit: 'cover', borderRadius: '4px' }} />
+                       <div style={{ display: 'flex', flexDirection: 'column' }}>
+                         <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>{item.name}</span>
+                         <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{item.category} • ${item.price}</span>
+                       </div>
+                    </div>
+                  ))
+                ) : (
+                  <div style={{ padding: '1rem', textAlign: 'center', color: 'var(--text-secondary)' }}>No results found</div>
+                )}
+              </div>
+            )}
+          </div>
+
+          <button onClick={toggleTheme} title="Toggle Theme" style={{ display: 'flex', alignItems: 'center', padding: '0.5rem' }}>
+             {theme === 'dark' ? <Sun size={20} color="var(--accent-gold)" /> : <Moon size={20} color="var(--text-primary)" />}
+          </button>
           
           <Link to="/wishlist" className="desktop-nav">
             <div style={{ position: 'relative' }}>

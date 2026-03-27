@@ -21,8 +21,8 @@ const Home = () => {
         alignItems: 'center',
         background: 'url("https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&q=80&w=1920") center/cover no-repeat'
       }}>
-        <div style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(0,0,0,0.5)' }}></div>
-        <div className="container" style={{ position: 'relative', color: 'white' }}>
+        <div style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)' }}></div>
+        <div className="container" style={{ position: 'relative', color: '#fff' }}>
           <h1 style={{ fontSize: '4rem', marginBottom: '1rem', maxWidth: '600px' }}>
             See The World <br /><span style={{ color: 'var(--accent-gold)' }}>Differently.</span>
           </h1>
@@ -38,8 +38,8 @@ const Home = () => {
       {/* Categories Section */}
       <section className="container" style={{ padding: '5rem 2rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '3rem' }}>
-          <h2 style={{ fontSize: '2.5rem' }}>Explore <span style={{ color: 'var(--accent-gold)' }}>Eyewear</span></h2>
-          <Link to="/products" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 600 }}>
+          <h2 style={{ fontSize: '2.5rem', color: 'var(--text-primary)' }}>Explore <span style={{ color: 'var(--accent-gold)' }}>Eyewear</span></h2>
+          <Link to="/products" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 600, color: 'var(--text-primary)' }}>
             View All <ArrowRight size={16} />
           </Link>
         </div>
@@ -54,7 +54,8 @@ const Home = () => {
               padding: '2rem',
               backgroundImage: `url(${cat.img})`,
               backgroundSize: 'cover',
-              backgroundPosition: 'center'
+              backgroundPosition: 'center',
+              border: 'none'
              }}>
               <div style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(0,0,0,0.3)', zIndex: 1, transition: '0.3s' }} className="hover-darken"></div>
               <h3 style={{ position: 'relative', zIndex: 2, color: 'white', fontSize: '1.8rem', width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -66,11 +67,11 @@ const Home = () => {
       </section>
 
       {/* Trending Products */}
-      <section style={{ backgroundColor: '#1a1a1a', padding: '5rem 0', color: 'white' }}>
-        <div className="container" style={{ color: 'white' }}>
+      <section style={{ backgroundColor: 'var(--bg-tertiary)', padding: '5rem 0', transition: 'background-color 0.3s' }}>
+        <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-             <h2 style={{ fontSize: '2.5rem', marginBottom: '1rem', color: 'white' }}>Trending <span style={{ color: 'var(--accent-gold)' }}>Now</span></h2>
-             <p style={{ color: '#aaa', maxWidth: '600px', margin: '0 auto' }}>Curated selections of our most coveted pieces this season.</p>
+             <h2 style={{ fontSize: '2.5rem', marginBottom: '1rem', color: 'var(--text-primary)' }}>Trending <span style={{ color: 'var(--accent-gold)' }}>Now</span></h2>
+             <p style={{ color: 'var(--text-secondary)', maxWidth: '600px', margin: '0 auto' }}>Curated selections of our most coveted pieces this season.</p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '2rem' }}>
             {trendingProducts.map(product => (
